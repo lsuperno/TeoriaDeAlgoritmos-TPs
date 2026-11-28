@@ -1,0 +1,7 @@
+orden: ['A', 'B', 'C']
+greedy: 30 ['A']
+iteracion 1: tamano 2, forzados ['A', 'B'], peso 11 -> descartado
+iteracion 2: tamano 1, forzados ['A'], peso 6 -> mochila ['A'], peso 6, beneficio 30, mejor 30
+iteracion 3: tamano 1, forzados ['B'], peso 5 -> mochila ['B', 'C'], peso 10, beneficio 40 (nuevo mejor), mejor 40
+iteracion 4: tamano 1, forzados ['C'], peso 5 -> mochila ['B', 'C'], peso 10, beneficio 40, mejor 40
+resultado final: 40 (coincide con mochila_randomizada)
