@@ -1,5 +1,6 @@
 from itertools import combinations
 from random import randint
+import time
 
 
 def crear_mochila(n: int) -> None:
@@ -102,12 +103,111 @@ def sahni(items: list[tuple[int, int]], capacidad: int, k: int) -> tuple[int, se
     return mejor_beneficio, mejores_items
 
 
+def buscar_elemento_critico(
+    items_ordenados: list[tuple[int, int]], capacidad: int
+) -> tuple[int, int, int]:
+    """
+    Busca el primer item que no entra entero en la mochila.
+    Asume que los items estan ordenados de mayor a menor por beneficio/peso.
+    - Salida: (indice_critico, peso_acum, beneficio_acum).
+              Si entran todos los items, indice_critico es -1.
+    """
+    peso_acum = 0
+    beneficio_acum = 0
+
+    for i, (peso, beneficio) in enumerate(items_ordenados):
+        if peso_acum + peso <= capacidad:
+            peso_acum += peso
+            beneficio_acum += beneficio
+        else:
+            return i, peso_acum, beneficio_acum
+
+    return -1, peso_acum, beneficio_acum
+
+
+def cota_relajacion_lineal(
+    items_ordenados: list[tuple[int, int]],
+    indice_critico: int,
+    capacidad_residual: int,
+    beneficio_acum: int,
+) -> int:
+    """
+    Calcula la cota superior de Relajacion Lineal fraccionando el elemento critico s.
+    """
+    peso_s, benef_s = items_ordenados[indice_critico]
+    return beneficio_acum + (capacidad_residual * benef_s) // peso_s
+
+
+def cota_martello_toth(
+    items_ordenados: list[tuple[int, int]],
+    indice_critico: int,
+    capacidad_residual: int,
+    beneficio_acum: int,
+) -> int:
+    """
+    Calcula la cota superior de Martello y Toth evaluando no incluir s o incluirlo.
+    """
+    n = len(items_ordenados)
+    peso_s, benef_s = items_ordenados[indice_critico]
+
+    # W1: no incluir s y rellenar con el siguiente (s + 1), si existe
+    if indice_critico + 1 < n:
+        peso_sig, benef_sig = items_ordenados[indice_critico + 1]
+        w1 = beneficio_acum + (capacidad_residual * benef_sig) // peso_sig
+    else:
+        w1 = beneficio_acum
+
+    # W2: incluir completo s y descontar el exceso del anterior (s - 1), si existe
+    if indice_critico - 1 >= 0:
+        peso_ant, benef_ant = items_ordenados[indice_critico - 1]
+        exceso = peso_s - capacidad_residual
+        w2 = beneficio_acum + (benef_s * peso_ant - exceso * benef_ant) // peso_ant
+    else:
+        w2 = 0
+
+    return max(w1, w2)
+
+
+def calcular_cotas_superiores(
+    items: list[tuple[int, int]], capacidad: int
+) -> tuple[int, int]:
+    """
+    Calcula las cotas superiores de Relajacion Lineal y Martello y Toth.
+    - Entrada: items (list[tuple[int, int]]): Lista de tuplas (peso, beneficio).
+               capacidad (int): Capacidad maxima de la mochila.
+    - Salida: (u1, u2) (tuple[int, int]): Cota de Relajacion Lineal y Cota de Martello y Toth.
+    """
+    items_ordenados = sorted(items, key=lambda item: item[1] / item[0], reverse=True)
+    indice_critico, peso_acum, beneficio_acum = buscar_elemento_critico(
+        items_ordenados, capacidad
+    )
+
+    # Caso borde: todos los elementos entran en la mochila
+    if indice_critico == -1:
+        return beneficio_acum, beneficio_acum
+
+    capacidad_residual = capacidad - peso_acum
+    u1 = cota_relajacion_lineal(
+        items_ordenados, indice_critico, capacidad_residual, beneficio_acum
+    )
+    u2 = cota_martello_toth(
+        items_ordenados, indice_critico, capacidad_residual, beneficio_acum
+    )
+    return u1, u2
+
+
 if __name__ == "__main__":
     n = int(input("Ingrese la cantidad de elementos (n): "))
     k = 1
     crear_mochila(n)
     items, capacidad = leer_mochila(n)
+
+    inicio = time.perf_counter()
     beneficio, elegidos = sahni(items, capacidad, k)
+    tiempo_sahni = time.perf_counter() - inicio
     print(
-        f"Sahni (k={k}) -> Beneficio: {beneficio}, Cantidad de items: {len(elegidos)}, elegidos(ordenados): {elegidos}"
+        f"Sahni (k={k}) -> Beneficio: {beneficio}, Cantidad de items: {len(elegidos)}, Tiempo: {tiempo_sahni:.6f} s"
     )
+
+    u1, u2 = calcular_cotas_superiores(items, capacidad)
+    print(f"Cota Martello y Toth: {u2} | Cota Relajacion Lineal: {u1}")
