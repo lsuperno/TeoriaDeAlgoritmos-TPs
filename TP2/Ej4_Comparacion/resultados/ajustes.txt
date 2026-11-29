@@ -1,0 +1,9 @@
+Fuerza bruta: T(n) = c · n · 2ⁿ, c = 7.083e-08
+Backtracking: ajuste empírico T(n) = a·n^k (n >= 100), a = 1.069e-07, k = 1.805
+PD tradicional: T(n) = c · n · W (W = 50n), c = 1.941e-07
+Prog. lineal: ajuste empírico T(n) = a·n^k (n >= 100), a = 5.386e-04, k = 0.701
+Greedy: T(n) = c · n · log₂ n, c = 1.698e-08
+Sahni (k=1): T(n) = c · n², c = 5.547e-08
+FPTAS (eps=0.5): T(n) = c · n³ / ε, c = 1.028e-07
+FPTAS (eps=0.1): T(n) = c · n³ / ε, c = 8.044e-08
+Randomizado: T(n) = K·(a + c·n), K = 200, a = 1.787e-06, c = 4.977e-08

@@ -1,0 +1,29 @@
+algoritmo,n,tiempo_s
+Fuerza bruta,10,0.00075
+Fuerza bruta,22,6.32
+Backtracking,10,0.000017
+Backtracking,22,0.000054
+Backtracking,100,0.00040
+Backtracking,200,0.0017
+Backtracking,500,0.0080
+Backtracking,1000,0.027
+Backtracking,2000,0.096
+Greedy,10,0.0000022
+Greedy,22,0.0000048
+Greedy,100,0.000018
+Greedy,200,0.000036
+Greedy,500,0.000089
+Greedy,1000,0.00018
+Greedy,2000,0.00035
+PD tradicional,10,0.00084
+PD tradicional,22,0.0045
+PD tradicional,100,0.097
+PD tradicional,200,0.41
+PD tradicional,500,2.77
+Prog. lineal,10,0.0092
+Prog. lineal,22,0.0093
+Prog. lineal,100,0.012
+Prog. lineal,200,0.025
+Prog. lineal,500,0.049
+Prog. lineal,1000,0.056
+Prog. lineal,2000,0.115
