@@ -1,12 +1,6 @@
 """Genera los sets del Problema 4 en los tamaños de la tabla comparativa del TP1, con el
 criterio de crear_mochila.py (capacidad 50n, pesos 1..200, beneficios 1..1000) y semilla 2026 + n.
-
-Los sets de n = 100, 200, 1000 y 2000 que genera son idénticos a los de
-EJ1_Aproximacion_sahni/sets/; n = 10, 22 y 500 se generan con el mismo procedimiento.
-
-Uso (desde TP2/Ej4_Comparacion):  python3 generar_sets.py
 """
-
 import os
 import random
 
